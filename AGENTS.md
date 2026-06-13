@@ -68,6 +68,7 @@ Use them in this order:
 4. `agents/Skills/04-chechen-qa-release-checker/`
 5. `agents/Skills/05-chechen-mvp-feedback-analyst/`
 6. `agents/Skills/06-specification-driven-development/`
+7. `agents/Skills/07-chechen-design-map-guardian/`
 
 ## App Structure
 
@@ -101,6 +102,16 @@ Use these statuses:
 - `published`.
 
 Do not present AI-generated Chechen words, pronunciation, reading hints, or grammar as verified facts.
+
+## Design Change Gate
+
+For every request that changes UI, visual style, layout, colors, typography, spacing, components, states, or mobile/desktop design:
+
+1. Use `agents/Skills/07-chechen-design-map-guardian/`.
+2. Check `дорожная-карта/области/фронтенд-и-дизайн.md` and `спецификации/05-VisualRules-Skills/07-спецификация-интерфейса.md`.
+3. If the design rule is missing or unclear, propose a design-map update first.
+4. Wait for explicit user approval before changing product UI code in `app-next/`.
+5. Do not implement unapproved design changes directly in the product.
 
 ## Development Checks
 

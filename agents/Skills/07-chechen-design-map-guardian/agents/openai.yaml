@@ -1,0 +1,4 @@
+interface:
+  display_name: "07 Design Map Guardian"
+  short_description: "Согласует дизайн-мапу перед изменением UI"
+  default_prompt: "Используй $07-chechen-design-map-guardian, чтобы сначала обновить или проверить дизайн-мапу Chechen Lab перед любыми изменениями UI."
