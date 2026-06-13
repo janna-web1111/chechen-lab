@@ -1,4 +1,4 @@
-import type { UserProgress } from "@/types/progress";
+import type { UserProgress } from "@/domain/progress/types";
 
 export const progressKey = "chechenLab.progress.v1";
 
