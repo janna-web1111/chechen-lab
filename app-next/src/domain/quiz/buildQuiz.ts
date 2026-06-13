@@ -1,4 +1,4 @@
-import type { QuizQuestion, Theme } from "@/types/content";
+import type { QuizQuestion, Theme } from "@/domain/content/types";
 
 function hashString(value: string): number {
   return Array.from(value).reduce((hash, character) => Math.imul(31, hash) + character.charCodeAt(0), 0);

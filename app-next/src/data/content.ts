@@ -1,4 +1,4 @@
-import type { StudyCard, Theme } from "@/types/content";
+import type { StudyCard, Theme } from "@/domain/content/types";
 
 type RawCard = string | {
   ru: string;
@@ -129,7 +129,7 @@ function buildCards(themeId: string, words: readonly RawCard[]): StudyCard[] {
       ru: card.ru,
       readingHint: card.readingHint,
       difficulty: "A0",
-      verificationStatus: "reviewed",
+      verificationStatus: card.ce === "TBD" ? "needs_native_review" : "reviewed",
     };
   });
 }
