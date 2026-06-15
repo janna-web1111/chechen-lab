@@ -12,7 +12,7 @@ Chechen Lab - MVP веб-приложения для изучения чечен
 - [спецификации/README.md](спецификации/README.md) - карта документов по порядку: Global Spec -> Functional Map -> Feature Specs -> Technical Specs -> Visual Rules / Skills -> User Stories.
 - [app-next/](app-next/) - основное Next.js приложение.
 - [app/](app/) - старый статический прототип, используется как reference.
-- [agents/Skills/](agents/Skills/) - инструкции для AI-агентов проекта.
+- [.agents/skills/](.agents/skills/) - инструкции для AI-агентов проекта.
 
 ## Механизм планов разработки
 
