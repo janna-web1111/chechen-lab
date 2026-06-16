@@ -120,16 +120,18 @@ export function LearningApp() {
 
   return (
     <div className="app-shell min-h-screen">
-      <header className="site-header sticky top-0 z-10 px-4 py-4">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <button className="flex items-center gap-3 text-left" type="button" onClick={() => go("home")}>
-            <span className="brand-badge grid size-12 place-items-center text-sm font-black">CL</span>
+      <header className="site-header px-4 py-4 md:py-5">
+        <div className="site-header-content mx-auto flex max-w-5xl flex-col items-center gap-3 text-center">
+          <button className="flex flex-col items-center gap-2 text-center" type="button" onClick={() => go("home")}>
+            <span className="brand-badge grid size-11 place-items-center text-xs font-black">CL</span>
             <span>
-              <span className="block text-lg font-black">{uiStrings.appName}</span>
-              <span className="block text-sm font-semibold text-white/85">{uiStrings.levelLabel}</span>
+              <span className="brand-title-shadow block text-2xl font-black md:text-3xl">{uiStrings.appName}</span>
+              <span className="mt-1 block text-sm font-semibold text-white/90 md:text-base">
+                Учим чеченский легко и по шагам
+              </span>
             </span>
           </button>
-          <nav className="flex flex-wrap gap-2">
+          <nav className="flex flex-wrap justify-center gap-2">
             <button className="nav-button" type="button" onClick={() => go("path")}>Путь</button>
             <button className="nav-button" type="button" onClick={() => go("rules")}>Правила</button>
             <button className="nav-button" type="button" onClick={() => go("review")}>Повторение</button>
@@ -138,9 +140,9 @@ export function LearningApp() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 py-8">
+      <main className="mx-auto w-full max-w-6xl px-4 py-5 md:py-6">
         {appState.screen !== "home" && (
-          <div className="mb-5">
+          <div className="mb-4">
             <button className="secondary-button compact-button" type="button" onClick={goBack}>
               &lt; Назад
             </button>
@@ -148,28 +150,49 @@ export function LearningApp() {
         )}
 
         {appState.screen === "home" && (
-          <section className="grid gap-5 md:grid-cols-[1fr_300px]">
-            <div className="hero-panel flex flex-col justify-center p-6 md:p-10">
+          <section className="mx-auto max-w-5xl">
+            <div className="mb-5 text-center">
               <p className="eyebrow">{uiStrings.levelLabel}</p>
-              <h1 className="max-w-2xl text-4xl font-black leading-tight tracking-normal text-[#2f4f4f] md:text-5xl">
-                Первый путь изучения чеченского
+              <h1 className="text-3xl font-black tracking-normal text-[#2f4f4f] md:text-4xl">
+                Выбери занятие
               </h1>
-              <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-stone-700">
-                Короткие темы, карточки, квиз и локальный прогресс без регистрации.
+              <p className="mx-auto mt-2 max-w-2xl text-sm font-semibold leading-6 text-stone-700 md:text-base">
+                Короткий путь A0 {"->"} A1: темы, карточки, квиз и повторение без регистрации.
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button className="primary-button" type="button" onClick={() => go("path")}>Начать обучение</button>
-                <button className="secondary-button" type="button" onClick={() => go("review")}>Повторить слова</button>
-              </div>
             </div>
-            <aside className="progress-card flex flex-col justify-center p-5">
-              <span className="text-sm font-bold text-stone-600">Общий прогресс</span>
-              <strong className="my-3 text-4xl font-black text-[#2f4f4f]">{overallProgress}%</strong>
+
+            <div className="activity-grid">
+              <button className="activity-card" type="button" onClick={() => go("path")}>
+                <span className="activity-icon" aria-hidden="true">🌱</span>
+                <span className="block text-lg font-black text-[#2f4f4f]">Путь A0 {"->"} A1</span>
+                <span className="mt-1 block text-sm font-semibold text-stone-500">5 первых тем</span>
+              </button>
+              <button className="activity-card" type="button" onClick={() => go("cards", { themeId: activeTheme.id, cardIndex: 0 })}>
+                <span className="activity-icon" aria-hidden="true">🃏</span>
+                <span className="block text-lg font-black text-[#2f4f4f]">Карточки</span>
+                <span className="mt-1 block text-sm font-semibold text-stone-500">Учи слова</span>
+              </button>
+              <button
+                className="activity-card"
+                type="button"
+                onClick={() => (activeThemeCardsStudied ? startQuiz(activeTheme.id) : go("theme", { themeId: activeTheme.id }))}
+              >
+                <span className="activity-icon" aria-hidden="true">🧠</span>
+                <span className="block text-lg font-black text-[#2f4f4f]">Квиз</span>
+                <span className="mt-1 block text-sm font-semibold text-stone-500">Проверь себя</span>
+              </button>
+              <button className="activity-card" type="button" onClick={() => go("review")}>
+                <span className="activity-icon" aria-hidden="true">⭐</span>
+                <span className="block text-lg font-black text-[#2f4f4f]">Повторение</span>
+                <span className="mt-1 block text-sm font-semibold text-stone-500">Вернись к словам</span>
+              </button>
+            </div>
+
+            <aside className="progress-card mx-auto mt-4 max-w-sm p-3 text-center">
+              <span className="text-xs font-bold text-stone-600">Общий прогресс</span>
+              <strong className="my-2 block text-3xl font-black text-[#2f4f4f]">{overallProgress}%</strong>
               <ProgressBar value={overallProgress} />
-              <p className="mt-4 text-stone-600">{progress.completedThemes.length} из {themes.length} тем завершено</p>
-              <div className="soft-pill mt-6 p-4 text-sm font-semibold">
-                5 тем, карточки, квиз и повторение без регистрации.
-              </div>
+              <p className="mt-2 text-sm font-semibold text-stone-600">{progress.completedThemes.length} из {themes.length} тем завершено</p>
             </aside>
           </section>
         )}
@@ -189,24 +212,24 @@ export function LearningApp() {
 
                 return (
                   <article
-                    className={`topic-card flex min-h-44 flex-col justify-between p-3 ${
+                    className={`topic-card flex min-h-36 flex-col justify-between p-2.5 ${
                       isCurrent ? "topic-card-current" : ""
                     }`}
                     key={theme.id}
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="theme-number grid size-8 place-items-center text-sm font-black">{icon}</span>
+                        <span className="theme-number grid size-7 place-items-center text-xs font-black">{icon}</span>
                         {isCurrent && (
                           <span className="soft-pill px-2 py-1 text-[11px] font-black">
                             Начните здесь
                           </span>
                         )}
                       </div>
-                      <h2 className="mt-2 text-base font-black text-[#2f4f4f]">{theme.title}</h2>
+                      <h2 className="mt-1.5 text-sm font-black text-[#2f4f4f]">{theme.title}</h2>
                       <p className="mt-1.5 text-xs leading-4 text-stone-600">{theme.description}</p>
                     </div>
-                    <div className="mt-2.5 grid gap-2">
+                    <div className="mt-2 grid gap-1.5">
                       <div className="soft-pill flex justify-between gap-2 p-2 text-[11px] font-semibold">
                         <span>{theme.cards.length} карточек</span>
                         <span>{status}</span>
@@ -227,15 +250,15 @@ export function LearningApp() {
             <SectionHead eyebrow={`Тема ${activeTheme.order}`} title={activeTheme.title}>
               {activeTheme.description}
             </SectionHead>
-            <section className="grid gap-4 md:grid-cols-2">
+            <section className="grid gap-3 md:grid-cols-2">
               <Panel title="Карточки">
                 <ThemeProgress theme={activeTheme} progress={progress} />
-                <p className="mt-4 rounded-lg bg-stone-100 p-3 text-sm font-semibold text-stone-700">
+                <p className="mt-3 rounded-lg bg-stone-100 p-2.5 text-sm font-semibold text-stone-700">
                   {activeThemeCardsStudied
                     ? "Карточки пройдены. Теперь можно открыть квиз."
                     : `Сначала пройдите все карточки: сейчас ${activeThemeStudiedCount}/${activeTheme.cards.length}.`}
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-4 flex flex-wrap gap-2">
                   <button className="primary-button" type="button" onClick={() => go("cards", { themeId: activeTheme.id, cardIndex: 0 })}>
                     Учить карточки
                   </button>
@@ -257,7 +280,7 @@ export function LearningApp() {
                 </p>
                 <ContentStatusNote status={activeTheme.status} />
                 {activeTheme.learningNote && (
-                  <button className="secondary-button mt-5" type="button" onClick={() => go("rules", { themeId: activeTheme.id })}>
+                  <button className="secondary-button mt-4" type="button" onClick={() => go("rules", { themeId: activeTheme.id })}>
                     Правила грамматики
                   </button>
                 )}
@@ -287,22 +310,23 @@ export function LearningApp() {
         )}
 
         {appState.screen === "result" && (
-          <section className="result-card mx-auto max-w-3xl p-8 text-center">
+          <section className="result-card mx-auto max-w-2xl p-5 text-center md:p-6">
             <p className="eyebrow">{activeTheme.title}</p>
-            <h1 className="text-7xl font-black text-[#2f4f4f]">{progress.quizResults[activeTheme.id]?.score ?? 0}%</h1>
+            <p className="activity-icon" aria-hidden="true">🏆</p>
+            <h1 className="text-5xl font-black text-[#2f4f4f]">{progress.quizResults[activeTheme.id]?.score ?? 0}%</h1>
             {typeof quizDuration === "number" && (
-              <p className="soft-pill mx-auto mt-4 max-w-sm p-3 text-lg font-black">
+              <p className="soft-pill mx-auto mt-3 max-w-xs p-2.5 text-base font-black">
                 Время квиза: {formatDuration(quizDuration)}
               </p>
             )}
-            <p className="mt-4 font-semibold text-stone-600">
+            <p className="mt-3 text-sm font-semibold text-stone-600 md:text-base">
               {activeThemeCompleted
                 ? "Тема завершена. Можно идти дальше."
                 : (progress.quizResults[activeTheme.id]?.score ?? 0) >= uiStrings.passPercent
                   ? "Результат достаточный. Пройдите все карточки темы, чтобы завершить ее."
                   : "Лучше повторить карточки и пройти квиз еще раз."}
             </p>
-            <div className="mt-8 flex justify-center gap-3">
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
               <button className="primary-button" type="button" onClick={() => go("path")}>К пути</button>
               <button className="secondary-button" type="button" onClick={() => go("cards", { themeId: activeTheme.id, cardIndex: 0 })}>
                 Повторить тему
