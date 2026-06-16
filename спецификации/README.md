@@ -36,13 +36,14 @@
 - [06-спецификация-ai-логики.md](04-TechnicalSpecs/06-спецификация-ai-логики.md)
 - [08-техническая-спецификация.md](04-TechnicalSpecs/08-техническая-спецификация.md)
 - [15-спецификация-мультиязычности.md](04-TechnicalSpecs/15-спецификация-мультиязычности.md) - post-MVP, кроме готовности данных к будущей локализации.
+- [16-спецификация-supabase-и-локального-ai.md](04-TechnicalSpecs/16-спецификация-supabase-и-локального-ai.md) - draft, post-MVP.
 
 ## 05. Visual Rules / Skills
 
 Правила интерфейса и связь со skill-инструкциями.
 
 - [07-спецификация-интерфейса.md](05-VisualRules-Skills/07-спецификация-интерфейса.md)
-- AI skills: [../agents/Skills/](../agents/Skills/)
+- AI skills: [../.agents/skills/](../.agents/skills/)
 
 ## 06. User Stories
 

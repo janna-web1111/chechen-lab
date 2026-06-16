@@ -54,20 +54,20 @@ Do not add before MVP validation:
 - levels above A1;
 - full admin panel.
 
-## AI Skills and Instructions
+## AI skills and instructions
 
 Project-specific instructions live in:
 
-`agents/Skills/`
+`.agents/skills/`
 
 Use them in this order:
 
-1. `agents/Skills/01-chechen-mvp-guardian/`
-2. `agents/Skills/02-chechen-content-builder/`
-3. `agents/Skills/03-chechen-webapp-builder/`
-4. `agents/Skills/04-chechen-qa-release-checker/`
-5. `agents/Skills/05-chechen-mvp-feedback-analyst/`
-6. `agents/Skills/06-specification-driven-development/`
+1. `.agents/skills/01-chechen-mvp-guardian/`
+2. `.agents/skills/02-chechen-content-builder/`
+3. `.agents/skills/03-chechen-webapp-builder/`
+4. `.agents/skills/04-chechen-qa-release-checker/`
+5. `.agents/skills/05-chechen-mvp-feedback-analyst/`
+6. `.agents/skills/06-specification-driven-development/`
 
 ## App Structure
 
@@ -101,7 +101,6 @@ Use these statuses:
 - `published`.
 
 Do not present AI-generated Chechen words, pronunciation, reading hints, or grammar as verified facts.
-
 ## Development Checks
 
 For `app-next/`, run:

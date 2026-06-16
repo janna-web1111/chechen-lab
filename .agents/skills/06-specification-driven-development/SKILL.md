@@ -52,7 +52,7 @@ description: "06. Specification Driven Development для проекта Chechen
 
 AI-инструкции лежат в:
 
-- `agents/Skills/`.
+- `.agents/skills/`.
 
 ## Правила SDD для проекта
 
@@ -103,7 +103,7 @@ codex/
 
 `app/` - старый статический прототип или reference.
 
-`codex/` может оставаться пустой папкой-заготовкой, если корневой `AGENTS.md` и `agents/Skills/` уже есть.
+`codex/` может оставаться пустой папкой-заготовкой, если корневой `AGENTS.md` и `.agents/skills/` уже есть.
 
 ## Проверка готовности к уроку или ревью
 
@@ -113,7 +113,7 @@ codex/
 - specs разложены по папкам карты документов;
 - есть roadmap и план первой разработки;
 - есть корневой `AGENTS.md`;
-- есть project skills в `agents/Skills/`;
+- есть project skills в `.agents/skills/`;
 - приложение имеет понятную папку;
 - `git status` чистый;
 - изменения отправлены на GitHub.
