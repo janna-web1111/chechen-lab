@@ -65,14 +65,15 @@ export function QuizScreen({
   }, [answered, nextQuestion]);
 
   return (
-    <section className="quiz-shell mx-auto max-w-3xl p-6 text-center md:p-9">
-      <div className="mb-6 flex justify-between gap-3 text-sm font-bold text-stone-600">
+    <section className="quiz-shell mx-auto max-w-2xl p-4 text-center md:p-6">
+      <div className="mb-4 flex justify-between gap-3 text-xs font-bold text-stone-600 md:text-sm">
         <span>Вопрос {state.quizIndex + 1} из {quiz.length}</span>
         <span>Время: {formatDuration(elapsedSeconds)}</span>
         <span>{theme.title}</span>
       </div>
-      <h1 className="text-3xl font-black text-[#2f4f4f]">{question.prompt}</h1>
-      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+      <p className="activity-icon" aria-hidden="true">🧠</p>
+      <h1 className="text-2xl font-black text-[#2f4f4f] md:text-3xl">{question.prompt}</h1>
+      <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
         {question.options.map((option) => {
           const isSelected = state.selectedAnswer === option.cardId;
           const isCorrect = answered && option.cardId === question.correctCardId;
@@ -80,7 +81,7 @@ export function QuizScreen({
 
           return (
             <button
-              className={`quiz-option min-h-16 px-4 text-left text-lg font-bold transition ${stateClass}`}
+              className={`quiz-option min-h-12 px-3 text-left text-base font-bold transition ${stateClass}`}
               disabled={answered}
               key={option.id}
               type="button"
@@ -91,8 +92,8 @@ export function QuizScreen({
           );
         })}
       </div>
-      {answered && <p className="soft-pill mt-5 p-4 text-lg font-bold">{question.explanation}</p>}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
+      {answered && <p className="soft-pill mt-4 p-3 text-base font-bold">🎉 {question.explanation}</p>}
+      <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-between">
         <button className="secondary-button" type="button" onClick={() => go("theme", { themeId: theme.id })}>В тему</button>
         <button className="primary-button" type="button" disabled={!answered} onClick={nextQuestion}>
           {state.quizIndex === quiz.length - 1 ? "Показать результат" : "Следующий вопрос"}
